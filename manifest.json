@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "GD API Response interceptor",
+  "version": "2.0.0",
+  "description": "API response interceptor",
+  "author": "Ganesh Datta Padamata",
+  "permissions": [
+    "storage",
+    "webRequest",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GD API Response Editor by Ganesh Datta"
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

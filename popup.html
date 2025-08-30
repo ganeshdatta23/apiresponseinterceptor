@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GD API Response Editor</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>GD API Response Editor</h2>
+      <div class="creator">by Ganesh Datta</div>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab-button active" data-tab="rules">Rules</button>
+      <button class="tab-button" data-tab="monitor">Monitor</button>
+      <button class="tab-button" data-tab="templates">Templates</button>
+    </div>
+
+    <div id="rulesTab" class="tab-content active">
+      <div class="rule-input">
+        <label for="apiUrl">API URL Pattern:</label>
+        <div class="input-group">
+          <input type="text" id="apiUrl" placeholder="*api.example.com/users*">
+          <button id="detectUrls" class="icon-button" title="Auto-detect API URLs">🔍</button>
+        </div>
+        <div id="urlSuggestions" class="suggestions"></div>
+      </div>
+
+      <div class="response-editor">
+        <div class="editor-header">
+          <label for="responseData">Custom Response:</label>
+          <div class="editor-controls">
+            <button id="fetchResponse" class="secondary-button">Fetch Real Response</button>
+            <select id="responseType">
+              <option value="json">JSON</option>
+              <option value="text">Text</option>
+              <option value="xml">XML</option>
+            </select>
+            <button id="generateMock" class="icon-button" title="Generate mock data">✨</button>
+          </div>
+        </div>
+        <div id="fetchStatus" class="fetch-status"></div>
+        <textarea id="responseData" placeholder="{\n  \"message\": \"Hello from GD API Editor!\",\n  \"timestamp\": \"{{timestamp}}\",\n  \"success\": true\n}"></textarea>
+        <div id="jsonError" class="error-message"></div>
+      </div>
+
+      <div class="advanced-options">
+        <details>
+          <summary>Advanced Options</summary>
+          <div class="option-group">
+            <label>Status Code:</label>
+            <input type="number" id="statusCode" value="200" min="100" max="599">
+          </div>
+          <div class="option-group">
+            <label>Delay (ms):</label>
+            <input type="number" id="responseDelay" value="0" min="0" max="10000">
+          </div>
+        </details>
+      </div>
+
+      <div class="rule-controls">
+        <label class="switch">
+          <input type="checkbox" id="ruleEnabled" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="switch-label">Enable</span>
+        <button id="saveRule" class="primary-button">Save Rule</button>
+      </div>
+
+      <div class="rules-list">
+        <h3>Active Rules (<span id="ruleCount">0</span>)</h3>
+        <div id="rulesList"></div>
+      </div>
+    </div>
+
+    <div id="monitorTab" class="tab-content">
+      <div class="monitor-controls">
+        <button id="toggleMonitoring" class="primary-button">Start Monitoring</button>
+        <button id="clearStats" class="secondary-button">Clear Stats</button>
+      </div>
+      <div id="requestStats" class="stats-container"></div>
+    </div>
+
+    <div id="templatesTab" class="tab-content">
+      <div class="template-grid">
+        <div class="template-card" data-template="user">
+          <h4>User Profile</h4>
+          <p>Basic user data structure</p>
+        </div>
+        <div class="template-card" data-template="product">
+          <h4>Product</h4>
+          <p>E-commerce product data</p>
+        </div>
+        <div class="template-card" data-template="error">
+          <h4>Error Response</h4>
+          <p>Standard error format</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <button id="formatJson" class="secondary-button">Format</button>
+      <button id="exportRules" class="secondary-button">Export</button>
+      <button id="importRules" class="secondary-button">Import</button>
+      <button id="resetRules" class="danger-button">Reset</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

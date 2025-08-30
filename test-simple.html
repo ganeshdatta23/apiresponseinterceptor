@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+</head>
+<body>
+    <h1>GD Extension Test</h1>
+    
+    <p>Status: <span id="status">❌</span></p>
+    
+    <button onclick="createRule()">Create Rule</button>
+    <button onclick="testFetch()">Test Fetch</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function checkStatus() {
+            document.getElementById('status').textContent = 
+                window.gdInjected ? '✅ Injected' : '❌ Not Injected';
+        }
+
+        function createRule() {
+            const rule = {
+                url: 'https://jsonplaceholder.typicode.com/posts/1',
+                response: '{"id": 1, "title": "Test from GD", "body": "Success!"}',
+                enabled: true,
+                status: 200
+            };
+            
+            chrome.storage.local.set({ rules: [rule] }, () => {
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: green;">Rule created!</p>';
+            });
+        }
+
+        function testFetch() {
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(r => r.json())
+                .then(data => {
+                    const success = data.title === 'Test from GD';
+                    document.getElementById('result').innerHTML = 
+                        `<p style="color: ${success ? 'green' : 'red'};">
+                            ${success ? '✅ SUCCESS' : '❌ FAILED'}: ${data.title}
+                        </p>`;
+                })
+                .catch(err => {
+                    document.getElementById('result').innerHTML = 
+                        `<p style="color: red;">Error: ${err.message}</p>`;
+                });
+        }
+
+        setInterval(checkStatus, 1000);
+    </script>
+</body>
+</html>
